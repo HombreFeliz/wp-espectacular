@@ -130,6 +130,13 @@ Desplegar el código a producción (no hay migraciones, no toca lo existente):
 En el front: añade el fetch del nuevo tipo en `wp.ts`, sus tipos, y una ruta/sección.
 `git push` a main → rebuild. El webhook de publicación mantiene todo sincronizado.
 
+## Problemas frecuentes (léelo)
+Cuando algo no cuadre, consulta **`TROUBLESHOOTING.md`** (en esta misma carpeta): recopila los
+fallos reales al montar y desplegar esto —fuentes que bloquean el render, estilos scoped que no
+alcanzan a elementos creados por JS, la caché que no redirige, CORS/www, importar un CPT antes de
+registrarlo, DNS y email— cada uno con su causa y su solución. Te ahorra las horas que costó
+descubrirlos.
+
 ## Checklist de "no huele a WordPress"
 - [ ] Ningún tema de WordPress activo; el front vive fuera.
 - [ ] 0 archivos JS en el build (salvo islas concretas).
