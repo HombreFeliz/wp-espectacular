@@ -59,6 +59,14 @@ que /wp-json responde, y ve explicándome cada paso.
 - Deploy: núcleo vs. estado persistente, Hostinger / VPS+Docker, actualizar sin miedo.
 - Evolucionar el esquema (nuevos tipos y campos) ya en producción.
 
+## Qué hay dentro
+
+| Archivo | Para qué |
+|---|---|
+| `SKILL.md` | La guía: los 8 pasos, de local a producción. |
+| `CHECKLIST.md` | Checklist de lanzamiento en 12 fases (DNS, CMS, blindaje, email, SEO, i18n), con verificaciones por `curl`. |
+| `TROUBLESHOOTING.md` | Los fallos reales y su causa: rendimiento, CORS, caché, DNS, email, Polylang. |
+
 ## Licencia
 
 MIT — úsala, cópiala y adáptala libremente.

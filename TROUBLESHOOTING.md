@@ -23,8 +23,16 @@ Léelos antes de sufrirlos: son casi todos "la primera vez que te pasa, pierdes 
 
 ### Las listas del contenido se desbordan a lo ancho
 - **Causa:** `display: grid` en `<ul>` dimensiona la columna al elemento más largo (max-content).
-- **Solución:** lista en bloque normal (`li + li { margin-top }` para el gap). Y NO uses
-  `overflow-wrap: break-word`, que parte palabras por la mitad.
+- **Solución:** lista en bloque normal (`li + li { margin-top }` para el gap). Evita
+  `word-break: break-all`, que parte palabras por la mitad; `overflow-wrap: break-word` sí es
+  seguro como red de seguridad (solo actúa cuando algo desbordaría de verdad).
+
+### Un párrafo concreto se desborda, y solo en un idioma/entrada
+- **Causa:** el contenido trae `&nbsp;` (espacio duro) **encadenado entre todas las palabras**
+  —típico de pegar desde Word, Google Docs, PDF o el móvil—. Un `&nbsp;` prohíbe el salto de
+  línea, así que la frase entera se comporta como una "palabra" gigante que no puede partirse.
+- **Solución:** limpia los `&nbsp;` sobrantes en el editor de código de la entrada. Y deja
+  `overflow-wrap: break-word` en `.prose p, .prose li` como red de seguridad para el futuro.
 
 ## Contenido / WordPress
 
@@ -86,6 +94,33 @@ Léelos antes de sufrirlos: son casi todos "la primera vez que te pasa, pierdes 
 
 ### El widget de Turnstile no aparece en localhost
 - Normal: `localhost` no está en los hostnames del widget. Pruébalo en el dominio real.
+
+## Multiidioma (Polylang)
+
+### Al activar Polylang, el contenido queda en el idioma equivocado
+- **Causa:** el asistente inicial fija un idioma por defecto que puede no ser el del contenido
+  existente; todas las entradas quedan etiquetadas con él.
+- **Solución:** comprueba con `curl '<endpoint>?lang=es'` qué devuelve realmente. Si sale vacío,
+  pon el idioma correcto como *por defecto* y reasigna en lote (Entradas → seleccionar todas →
+  Acciones en lote → Editar → Idioma). Repite en cada custom post type.
+
+### La traducción no aparece en su sección del front
+- **Causa:** Polylang **no copia la categoría** al crear la traducción; nace en la que toque por
+  defecto y tu endpoint filtra por categoría.
+- **Solución:** marcar la categoría a mano en cada traducción. Deja las categorías/etiquetas
+  **compartidas** entre idiomas (filtro `pll_get_taxonomies`) para no tener que traducirlas.
+
+### El selector de idioma da 404 en las entradas
+- **Causa:** cada traducción tiene **su propio slug**; si el selector asume el mismo slug,
+  construye una URL que no existe.
+- **Solución:** expón los slugs de las traducciones en la API (`pll_get_post_translations`) y
+  úsalos tanto en el selector como en los `hreflang`.
+
+### Al publicar la primera traducción, el idioma secundario se queda casi vacío
+- **Causa:** un fallback "todo o nada" (si hay algo traducido, deja de caer al original).
+- **Solución:** fallback **por artículo**: consulta la lista canónica en el idioma por defecto y
+  sustituye cada pieza por su traducción publicada cuando exista. Así el idioma secundario se va
+  rellenando solo, sin verse incompleto en ningún momento.
 
 ## Emails
 

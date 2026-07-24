@@ -82,6 +82,10 @@ npm create astro@latest -- --template minimal --typescript strict
   h1 a h3) para llegar a Accesibilidad 100.
 
 ## Paso 7 · Deploy
+> Para lanzar de verdad, sigue **`CHECKLIST.md`** (en esta misma carpeta): las 12 fases del
+> despliegue —DNS, CMS, blindaje, email, front, SEO, multiidioma— con su verificación por
+> `curl` y las trampas reales de cada una. Este apartado es el resumen conceptual.
+
 - WordPress en un hosting PHP normal (privado; nadie visita su dominio salvo para editar),
   idealmente en un subdominio dedicado tipo `cms.tudominio.com`.
 - Front Astro compilado a estático en Vercel / Netlify / Cloudflare Pages.
